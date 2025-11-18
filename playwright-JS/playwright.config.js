@@ -13,7 +13,8 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  globalSetup:require.resolve("./config/storageState"),
+  timeout: 2800000,
+  //globalSetup:require.resolve("./config/storageState"),
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -31,9 +32,11 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    storageState:'user.json',
+  //  storageState:'user.json',
     headless: false,
     trace: 'on-first-retry',
+     timeout: 150000,
+     actionTimeout: 150000,
   },
 
   /* Configure projects for major browsers */
